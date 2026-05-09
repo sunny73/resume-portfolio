@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人简历 - 全栈开发工程师</title>
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome 图标库 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind 自定义配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        'primary-dark': '#0E42D2',
+                        'primary-light': '#4080FF',
+                        'gray-100': '#F5F7FA',
+                        'gray-200': '#E5E6EB',
+                        'gray-300': '#C9CDD4',
+                        'gray-400': '#86909C',
+                        'gray-500': '#4E5969',
+                        'gray-600': '#272E3B',
+                        'gray-700': '#1D2129',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <!-- 自定义工具类 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .timeline-line {
+                @apply absolute left-4 top-0 h-full w-0.5 bg-gray-200;
+            }
+            .timeline-dot {
+                @apply absolute left-4 top-2 w-3 h-3 rounded-full bg-primary -translate-x-1/2 z-10;
+            }
+            .scroll-smooth {
+                scroll-behavior: smooth;
+            }
+        }
+    </style>
+    
+    <style>
+        /* 全局样式 */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* 淡入动画 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* 进度条动画 */
+        .skill-bar {
+            width: 0;
+            transition: width 1.2s ease-out;
+        }
+        
+        /* 导航栏过渡 */
+        .navbar-transition {
+            transition: background-color 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
+        }
+        
+        /* 卡片悬停效果 */
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(22, 93, 255, 0.15);
+        }
+        
+        /* 移动端菜单动画 */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .mobile-menu.open {
+            max-height: 400px;
+        }
+        
+        /* 汉堡菜单动画 */
+        .hamburger-line {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        
+        .hamburger.active .line1 {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        
+        .hamburger.active .line2 {
+            opacity: 0;
+        }
+        
+        .hamburger.active .line3 {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+        
+        /* 回到顶部按钮 */
+        .back-to-top {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-100 text-gray-700">
+
+    <!-- ==================== 导航栏 ==================== -->
+    <nav id="navbar" class="navbar-transition fixed top-0 left-0 right-0 z-50 py-4 bg-transparent">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <a href="#home" class="text-xl font-bold text-white md:text-primary">
+                    <i class="fas fa-code mr-2"></i>个人简历
+                </a>
+                
+                <!-- 桌面端导航菜单 -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-white md:text-gray-600 hover:text-primary transition-colors font-medium">首页</a>
+                    <a href="#about" class="nav-link text-white md:text-gray-600 hover:text-primary transition-colors font-medium">关于我</a>
+                    <a href="#education" class="nav-link text-white md:text-gray-600 hover:text-primary transition-colors font-medium">教育背景</a>
+                    <a href="#experience" class="nav-link text-white md:text-gray-600 hover:text-primary transition-colors font-medium">工作经历</a>
+                    <a href="#skills" class="nav-link text-white md:text-gray-600 hover:text-primary transition-colors font-medium">技能特长</a>
+                    <a href="#projects" class="nav-link text-white md:text-gray-600 hover:text-primary transition-colors font-medium">项目经验</a>
+                    <a href="#contact" class="nav-link text-white md:text-gray-600 hover:text-primary transition-colors font-medium">联系方式</a>
+                </div>
+                
+                <!-- 移动端汉堡菜单按钮 -->
+                <button id="hamburger" class="hamburger md:hidden flex flex-col justify-center items-center w-8 h-8">
+                    <span class="hamburger-line line1 w-6 h-0.5 bg-white md:bg-gray-600 mb-1.5"></span>
+                    <span class="hamburger-line line2 w-6 h-0.5 bg-white md:bg-gray-600 mb-1.5"></span>
+                    <span class="hamburger-line line3 w-6 h-0.5 bg-white md:bg-gray-600"></span>
+                </button>
+            </div>
+            
+            <!-- 移动端菜单 -->
+            <div id="mobile-menu" class="mobile-menu md:hidden">
+                <div class="flex flex-col space-y-4 pt-4 pb-2">
+                    <a href="#home" class="text-white md:text-gray-600 hover:text-primary transition-colors font-medium py-2">首页</a>
+                    <a href="#about" class="text-white md:text-gray-600 hover:text-primary transition-colors font-medium py-2">关于我</a>
+                    <a href="#education" class="text-white md:text-gray-600 hover:text-primary transition-colors font-medium py-2">教育背景</a>
+                    <a href="#experience" class="text-white md:text-gray-600 hover:text-primary transition-colors font-medium py-2">工作经历</a>
+                    <a href="#skills" class="text-white md:text-gray-600 hover:text-primary transition-colors font-medium py-2">技能特长</a>
+                    <a href="#projects" class="text-white md:text-gray-600 hover:text-primary transition-colors font-medium py-2">项目经验</a>
+                    <a href="#contact" class="text-white md:text-gray-600 hover:text-primary transition-colors font-medium py-2">联系方式</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== 个人信息头像区 ==================== -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-primary via-primary-dark to-blue-900 overflow-hidden">
+        <!-- 背景装饰 -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-20 left-20 w-72 h-72 bg-white rounded-full blur-3xl"></div>
+            <div class="absolute bottom-20 right-20 w-96 h-96 bg-blue-300 rounded-full blur-3xl"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 md:px-6 relative z-10">
+            <div class="flex flex-col md:flex-row items-center justify-center gap-12 py-20">
+                <!-- 头像 -->
+                <div class="fade-in">
+                    <div class="relative">
+                        <div class="w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden border-4 border-white/30 shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face" 
+                                 alt="个人头像" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <div class="absolute -bottom-2 -right-2 w-12 h-12 bg-green-500 rounded-full border-4 border-white flex items-center justify-center">
+                            <i class="fas fa-check text-white text-lg"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 个人信息 -->
+                <div class="text-center md:text-left fade-in" style="transition-delay: 0.2s">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 text-shadow">
+                        张三
+                    </h1>
+                    <h2 class="text-xl md:text-2xl text-primary-light mb-6 font-medium">
+                        全栈开发工程师
+                    </h2>
+                    <p class="text-white/80 text-lg max-w-xl mb-8 leading-relaxed">
+                        5年+软件开发经验，专注于Web全栈开发。热爱技术，追求极致的用户体验。
+                        擅长React、Vue、Node.js等技术栈，具备丰富的大型项目开发经验。
+                    </p>
+                    
+                    <!-- 社交链接 -->
+                    <div class="flex justify-center md:justify-start space-x-4 mb-8">
+                        <a href="#" class="w-12 h-12 rounded-full bg-white/10 hover:bg-primary flex items-center justify-center text-white transition-all hover:scale-110">
+                            <i class="fab fa-github text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 rounded-full bg-white/10 hover:bg-primary flex items-center justify-center text-white transition-all hover:scale-110">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 rounded-full bg-white/10 hover:bg-primary flex items-center justify-center text-white transition-all hover:scale-110">
+                            <i class="fas fa-envelope text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 rounded-full bg-white/10 hover:bg-primary flex items-center justify-center text-white transition-all hover:scale-110">
+                            <i class="fab fa-weixin text-xl"></i>
+                        </a>
+                    </div>
+                    
+                    <!-- 按钮组 -->
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <a href="#contact" class="px-8 py-3 bg-white text-primary font-semibold rounded-full hover:bg-gray-100 transition-all shadow-lg hover:shadow-xl">
+                            <i class="fas fa-paper-plane mr-2"></i>联系我
+                        </a>
+                        <a href="#" class="px-8 py-3 bg-transparent border-2 border-white text-white font-semibold rounded-full hover:bg-white/10 transition-all">
+                            <i class="fas fa-download mr-2"></i>下载简历
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 向下滚动提示 -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-white/70 hover:text-white transition-colors">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- ==================== 关于我 ==================== -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-700 mb-4">关于我</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <h3 class="text-2xl font-bold text-gray-700 mb-6">热爱编程，追求卓越</h3>
+                    <p class="text-gray-500 leading-relaxed mb-6">
+                        我是一名充满激情的全栈开发工程师，拥有5年以上的软件开发经验。我热衷于将复杂的问题简化，
+                        通过优雅的代码创造出优秀的用户体验。在我的职业生涯中，我参与了多个大型项目的开发，
+                        从前端界面设计到后端架构搭建，积累了丰富的实战经验。
+                    </p>
+                    <p class="text-gray-500 leading-relaxed mb-6">
+                        我相信持续学习是程序员最重要的品质。在工作之余，我积极关注技术社区的最新动态，
+                        参与开源项目，不断提升自己的技术水平。我喜欢分享知识，也乐于与团队协作，
+                        共同创造有价值的产品。
+                    </p>
+                    
+                    <!-- 个人信息卡片 -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-primary mr-3"></i>
+                            <span class="text-gray-600">上海市</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-briefcase text-primary mr-3"></i>
+                            <span class="text-gray-600">5年经验</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-graduation-cap text-primary mr-3"></i>
+                            <span class="text-gray-600">计算机学士</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-language text-primary mr-3"></i>
+                            <span class="text-gray-600">中英双语</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 统计数据 -->
+                <div class="grid grid-cols-2 gap-6 fade-in" style="transition-delay: 0.2s">
+                    <div class="bg-gray-50 rounded-2xl p-8 text-center card-hover">
+                        <div class="text-4xl font-bold text-primary mb-2">50+</div>
+                        <div class="text-gray-500">完成项目</div>
+                    </div>
+                    <div class="bg-gray-50 rounded-2xl p-8 text-center card-hover">
+                        <div class="text-4xl font-bold text-primary mb-2">5+</div>
+                        <div class="text-gray-500">工作年限</div>
+                    </div>
+                    <div class="bg-gray-50 rounded-2xl p-8 text-center card-hover">
+                        <div class="text-4xl font-bold text-primary mb-2">30+</div>
+                        <div class="text-gray-500">满意客户</div>
+                    </div>
+                    <div class="bg-gray-50 rounded-2xl p-8 text-center card-hover">
+                        <div class="text-4xl font-bold text-primary mb-2">1000+</div>
+                        <div class="text-gray-500">GitHub Stars</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 教育背景 ==================== -->
+    <section id="education" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-700 mb-4">教育背景</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="max-w-3xl mx-auto">
+                <!-- 时间线项目1 -->
+                <div class="relative pl-12 pb-12 fade-in">
+                    <div class="timeline-line"></div>
+                    <div class="timeline-dot"></div>
+                    <div class="bg-white rounded-2xl p-6 shadow-lg card-hover">
+                        <div class="flex flex-wrap items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-gray-700">上海交通大学</h3>
+                            <span class="px-4 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium">
+                                2016 - 2020
+                            </span>
+                        </div>
+                        <h4 class="text-lg text-primary font-medium mb-3">计算机科学与技术 · 学士学位</h4>
+                        <p class="text-gray-500 leading-relaxed">
+                            主修课程：数据结构、算法设计、操作系统、计算机网络、数据库系统、软件工程等。
+                            GPA: 3.8/4.0，获得优秀毕业生称号，多次获得校级奖学金。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm">数据结构</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm">算法设计</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm">软件工程</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 时间线项目2 -->
+                <div class="relative pl-12 fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="bg-white rounded-2xl p-6 shadow-lg card-hover">
+                        <div class="flex flex-wrap items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-gray-700">上海市第二中学</h3>
+                            <span class="px-4 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium">
+                                2013 - 2016
+                            </span>
+                        </div>
+                        <h4 class="text-lg text-primary font-medium mb-3">理科 · 高中毕业</h4>
+                        <p class="text-gray-500 leading-relaxed">
+                            高中阶段担任学习委员，多次获得三好学生称号。参加全国信息学奥林匹克竞赛获得省级二等奖，
+                            培养了对计算机编程的浓厚兴趣。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 工作经历 ==================== -->
+    <section id="experience" class="py-20 bg-white">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-700 mb-4">工作经历</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="max-w-3xl mx-auto">
+                <!-- 工作经历1 -->
+                <div class="relative pl-12 pb-12 fade-in">
+                    <div class="timeline-line"></div>
+                    <div class="timeline-dot"></div>
+                    <div class="bg-gray-50 rounded-2xl p-6 card-hover">
+                        <div class="flex flex-wrap items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-gray-700">字节跳动</h3>
+                            <span class="px-4 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium">
+                                2022 - 至今
+                            </span>
+                        </div>
+                        <h4 class="text-lg text-primary font-medium mb-4">高级前端开发工程师</h4>
+                        <ul class="space-y-3 text-gray-500">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-primary mt-1 mr-3"></i>
+                                <span>负责抖音电商核心业务前端架构设计与开发，支撑日均千万级PV</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-primary mt-1 mr-3"></i>
+                                <span>主导团队技术升级，从Vue2迁移到Vue3，性能提升40%</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-primary mt-1 mr-3"></i>
+                                <span>搭建前端监控系统，实现错误告警和性能分析自动化</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-primary mt-1 mr-3"></i>
+                                <span>指导初级工程师，进行代码审查和技术分享</span>
+                            </li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">Vue3</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">TypeScript</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">Vite</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">Node.js</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 工作经历2 -->
+                <div class="relative pl-12 pb-12 fade-in">
+                    <div class="timeline-line"></div>
+                    <div class="timeline-dot"></div>
+                    <div class="bg-gray-50 rounded-2xl p-6 card-hover">
+                        <div class="flex flex-wrap items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-gray-700">阿里巴巴</h3>
+                            <span class="px-4 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium">
+                                2020 - 2022
+                            </span>
+                        </div>
+                        <h4 class="text-lg text-primary font-medium mb-4">前端开发工程师</h4>
+                        <ul class="space-y-3 text-gray-500">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-primary mt-1 mr-3"></i>
+                                <span>参与淘宝商家后台系统开发，负责订单管理和数据分析模块</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-primary mt-1 mr-3"></i>
+                                <span>开发可复用组件库，提升团队开发效率30%</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-primary mt-1 mr-3"></i>
+                                <span>优化首屏加载时间，通过代码分割和懒加载减少50%加载时间</span>
+                            </li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">React</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">Redux</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">Ant Design</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">Webpack</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 工作经历3 -->
+                <div class="relative pl-12 fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="bg-gray-50 rounded-2xl p-6 card-hover">
+                        <div class="flex flex-wrap items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-gray-700">美团点评</h3>
+                            <span class="px-4 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium">
+                                2019 - 2020
+                            </span>
+                        </div>
+                        <h4 class="text-lg text-primary font-medium mb-4">前端开发实习生</h4>
+                        <ul class="space-y-3 text-gray-500">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-primary mt-1 mr-3"></i>
+                                <span>参与美团外卖商家端H5页面开发</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-primary mt-1 mr-3"></i>
+                                <span>学习并实践移动端适配和性能优化</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 技能特长 ==================== -->
+    <section id="skills" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-700 mb-4">技能特长</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 前端技能 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg fade-in card-hover">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-laptop-code text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-700">前端开发</h3>
+                    </div>
+                    
+                    <div class="space-y-5">
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-gray-600">Vue.js / Nuxt.js</span>
+                                <span class="text-primary font-semibold">95%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-primary to-primary-light rounded-full" data-width="95"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-gray-600">React / Next.js</span>
+                                <span class="text-primary font-semibold">90%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-primary to-primary-light rounded-full" data-width="90"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-gray-600">TypeScript</span>
+                                <span class="text-primary font-semibold">88%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-primary to-primary-light rounded-full" data-width="88"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-gray-600">Tailwind CSS</span>
+                                <span class="text-primary font-semibold">92%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-primary to-primary-light rounded-full" data-width="92"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 后端技能 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg fade-in card-hover" style="transition-delay: 0.1s">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-server text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-700">后端开发</h3>
+                    </div>
+                    
+                    <div class="space-y-5">
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-gray-600">Node.js / Express</span>
+                                <span class="text-primary font-semibold">85%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-primary to-primary-light rounded-full" data-width="85"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-gray-600">Python / FastAPI</span>
+                                <span class="text-primary font-semibold">80%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-primary to-primary-light rounded-full" data-width="80"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-gray-600">MySQL / PostgreSQL</span>
+                                <span class="text-primary font-semibold">82%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-primary to-primary-light rounded-full" data-width="82"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-gray-600">MongoDB / Redis</span>
+                                <span class="text-primary font-semibold">78%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-primary to-primary-light rounded-full" data-width="78"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 工具与其他 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg fade-in card-hover" style="transition-delay: 0.2s">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-tools text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-700">工具与其他</h3>
+                    </div>
+                    
+                    <div class="space-y-5">
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-gray-600">Git / GitHub</span>
+                                <span class="text-primary font-semibold">95%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-primary to-primary-light rounded-full" data-width="95"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-gray-600">Docker / K8s</span>
+                                <span class="text-primary font-semibold">75%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-primary to-primary-light rounded-full" data-width="75"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-gray-600">CI/CD</span>
+                                <span class="text-primary font-semibold">80%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-primary to-primary-light rounded-full" data-width="80"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-gray-600">Linux / Shell</span>
+                                <span class="text-primary font-semibold">85%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-primary to-primary-light rounded-full" data-width="85"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 项目经验 ==================== -->
+    <section id="projects" class="py-20 bg-white">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-700 mb-4">项目经验</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 项目卡片1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg fade-in card-hover border border-gray-100">
+                    <div class="h-48 bg-gradient-to-br from-primary to-primary-light relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop" 
+                             alt="电商平台项目" 
+                             class="w-full h-full object-cover opacity-80 hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-700 mb-3">电商管理平台</h3>
+                        <p class="text-gray-500 mb-4 leading-relaxed">
+                            基于Vue3 + TypeScript开发的企业级电商后台管理系统，
+                            包含商品管理、订单处理、数据分析等核心功能模块。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded">Vue3</span>
+                            <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded">TypeScript</span>
+                            <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded">Element Plus</span>
+                            <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded">ECharts</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="#" class="flex items-center text-primary hover:text-primary-dark transition-colors">
+                                <i class="fas fa-external-link-alt mr-2"></i>预览
+                            </a>
+                            <a href="#" class="flex items-center text-gray-500 hover:text-gray-700 transition-colors">
+                                <i class="fab fa-github mr-2"></i>源码
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 项目卡片2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg fade-in card-hover border border-gray-100" style="transition-delay: 0.1s">
+                    <div class="h-48 bg-gradient-to-br from-green-500 to-teal-600 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop" 
+                             alt="数据可视化项目" 
+                             class="w-full h-full object-cover opacity-80 hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-700 mb-3">数据可视化大屏</h3>
+                        <p class="text-gray-500 mb-4 leading-relaxed">
+                            企业级数据可视化解决方案，支持实时数据更新、多维度图表展示，
+                            适用于监控中心、数据展厅等场景。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded">React</span>
+                            <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded">ECharts</span>
+                            <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded">WebSocket</span>
+                            <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded">Three.js</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="#" class="flex items-center text-primary hover:text-primary-dark transition-colors">
+                                <i class="fas fa-external-link-alt mr-2"></i>预览
+                            </a>
+                            <a href="#" class="flex items-center text-gray-500 hover:text-gray-700 transition-colors">
+                                <i class="fab fa-github mr-2"></i>源码
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 项目卡片3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg fade-in card-hover border border-gray-100" style="transition-delay: 0.2s">
+                    <div class="h-48 bg-gradient-to-br from-orange-500 to-red-500 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&h=400&fit=crop" 
+                             alt="移动端项目" 
+                             class="w-full h-full object-cover opacity-80 hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-700 mb-3">移动端H5商城</h3>
+                        <p class="text-gray-500 mb-4 leading-relaxed">
+                            高性能移动端电商应用，支持商品浏览、购物车、订单支付等完整购物流程，
+                            首屏加载时间小于1秒。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded">Vue3</span>
+                            <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded">Vant</span>
+                            <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded">Vite</span>
+                            <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded">PWA</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="#" class="flex items-center text-primary hover:text-primary-dark transition-colors">
+                                <i class="fas fa-external-link-alt mr-2"></i>预览
+                            </a>
+                            <a href="#" class="flex items-center text-gray-500 hover:text-gray-700 transition-colors">
+                                <i class="fab fa-github mr-2"></i>源码
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 项目卡片4 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg fade-in card-hover border border-gray-100">
+                    <div class="h-48 bg-gradient-to-br from-purple-500 to-indigo-600 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=600&h=400&fit=crop" 
+                             alt="AI项目" 
+                             class="w-full h-full object-cover opacity-80 hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-700 mb-3">AI智能助手平台</h3>
+                        <p class="text-gray-500 mb-4 leading-relaxed">
+                            基于大语言模型的智能对话平台，支持多轮对话、文档问答、
+                            代码生成等功能，集成多种AI模型。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded">Next.js</span>
+                            <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded">OpenAI</span>
+                            <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded">LangChain</span>
+                            <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded">Prisma</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="#" class="flex items-center text-primary hover:text-primary-dark transition-colors">
+                                <i class="fas fa-external-link-alt mr-2"></i>预览
+                            </a>
+                            <a href="#" class="flex items-center text-gray-500 hover:text-gray-700 transition-colors">
+                                <i class="fab fa-github mr-2"></i>源码
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 项目卡片5 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg fade-in card-hover border border-gray-100" style="transition-delay: 0.1s">
+                    <div class="h-48 bg-gradient-to-br from-cyan-500 to-blue-600 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=400&fit=crop" 
+                             alt="组件库项目" 
+                             class="w-full h-full object-cover opacity-80 hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-700 mb-3">UI组件库</h3>
+                        <p class="text-gray-500 mb-4 leading-relaxed">
+                            企业级Vue组件库，包含50+高质量组件，完善的文档和示例，
+                            支持主题定制和按需引入。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded">Vue3</span>
+                            <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded">TypeScript</span>
+                            <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded">VitePress</span>
+                            <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded">Rollup</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="#" class="flex items-center text-primary hover:text-primary-dark transition-colors">
+                                <i class="fas fa-external-link-alt mr-2"></i>文档
+                            </a>
+                            <a href="#" class="flex items-center text-gray-500 hover:text-gray-700 transition-colors">
+                                <i class="fab fa-github mr-2"></i>源码
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 项目卡片6 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg fade-in card-hover border border-gray-100" style="transition-delay: 0.2s">
+                    <div class="h-48 bg-gradient-to-br from-yellow-500 to-orange-500 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=600&h=400&fit=crop" 
+                             alt="博客项目" 
+                             class="w-full h-full object-cover opacity-80 hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-700 mb-3">个人博客系统</h3>
+                        <p class="text-gray-500 mb-4 leading-relaxed">
+                            基于Nuxt.js的SSR博客系统，支持Markdown编辑、标签分类、
+                            搜索功能，SEO优化完善。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded">Nuxt.js</span>
+                            <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded">Node.js</span>
+                            <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded">MongoDB</span>
+                            <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded">Markdown</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="#" class="flex items-center text-primary hover:text-primary-dark transition-colors">
+                                <i class="fas fa-external-link-alt mr-2"></i>预览
+                            </a>
+                            <a href="#" class="flex items-center text-gray-500 hover:text-gray-700 transition-colors">
+                                <i class="fab fa-github mr-2"></i>源码
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 联系方式 ==================== -->
+    <section id="contact" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-700 mb-4">联系方式</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+                <p class="text-gray-500 mt-4 max-w-2xl mx-auto">
+                    如果您对我的工作感兴趣，或者有任何合作机会，欢迎随时与我联系！
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <!-- 联系信息 -->
+                <div class="fade-in">
+                    <h3 class="text-2xl font-bold text-gray-700 mb-8">联系信息</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-envelope text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-700 mb-1">电子邮箱</h4>
+                                <p class="text-gray-500">zhangsan@example.com</p>
+                                <p class="text-primary text-sm">点击发送邮件 →</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-phone text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-700 mb-1">联系电话</h4>
+                                <p class="text-gray-500">+86 138 0000 0000</p>
+                                <p class="text-gray-400 text-sm">工作日 9:00 - 18:00</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-700 mb-1">所在地址</h4>
+                                <p class="text-gray-500">上海市浦东新区</p>
+                                <p class="text-gray-400 text-sm">支持远程工作</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fab fa-weixin text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-700 mb-1">微信</h4>
+                                <p class="text-gray-500">zhangsan_dev</p>
+                                <p class="text-gray-400 text-sm">添加请备注来意</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 社交链接 -->
+                    <div class="mt-10">
+                        <h4 class="font-semibold text-gray-700 mb-4">社交媒体</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-gray-500 hover:text-primary hover:shadow-lg transition-all">
+                                <i class="fab fa-github text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-gray-500 hover:text-primary hover:shadow-lg transition-all">
+                                <i class="fab fa-linkedin text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-gray-500 hover:text-primary hover:shadow-lg transition-all">
+                                <i class="fab fa-twitter text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-gray-500 hover:text-primary hover:shadow-lg transition-all">
+                                <i class="fab fa-zhihu text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-gray-500 hover:text-primary hover:shadow-lg transition-all">
+                                <i class="fab fa-juejin text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 联系表单 -->
+                <div class="fade-in" style="transition-delay: 0.2s">
+                    <h3 class="text-2xl font-bold text-gray-700 mb-8">发送消息</h3>
+                    
+                    <form class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-600 font-medium mb-2">您的姓名</label>
+                                <input type="text" 
+                                       placeholder="请输入姓名" 
+                                       class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-gray-600 font-medium mb-2">电子邮箱</label>
+                                <input type="email" 
+                                       placeholder="请输入邮箱" 
+                                       class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-600 font-medium mb-2">消息主题</label>
+                            <input type="text" 
+                                   placeholder="请输入主题" 
+                                   class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-600 font-medium mb-2">消息内容</label>
+                            <textarea rows="5" 
+                                      placeholder="请输入您想说的话..." 
+                                      class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all resize-none"></textarea>
+                        </div>
+                        
+                        <button type="submit" 
+                                class="w-full py-4 bg-primary text-white font-semibold rounded-xl hover:bg-primary-dark transition-all shadow-lg hover:shadow-xl flex items-center justify-center">
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            发送消息
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 页脚 ==================== -->
+    <footer class="bg-gray-700 py-12">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="text-center md:text-left mb-6 md:mb-0">
+                    <a href="#home" class="text-2xl font-bold text-white mb-2 inline-block">
+                        <i class="fas fa-code mr-2"></i>个人简历
+                    </a>
+                    <p class="text-gray-400">用代码创造价值，用技术改变世界</p>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <p class="text-gray-400 mb-2">
+                        © 2024 张三. All rights reserved.
+                    </p>
+                    <p class="text-gray-500 text-sm">
+                        使用 ❤️ 和 HTML + Tailwind CSS 制作
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 回到顶部按钮 ==================== -->
+    <button id="back-to-top" class="back-to-top fixed bottom-8 right-8 w-12 h-12 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hover:bg-primary-dark transition-all z-50">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- ==================== JavaScript ==================== -->
+    <script>
+        // ==================== 导航栏滚动效果 ====================
+        const navbar = document.getElementById('navbar');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        function handleNavbarScroll() {
+            if (window.scrollY > 100) {
+                navbar.classList.add('bg-white', 'shadow-lg', 'py-2');
+                navbar.classList.remove('bg-transparent', 'py-4');
+                navLinks.forEach(link => {
+                    link.classList.remove('text-white');
+                    link.classList.add('text-gray-600');
+                });
+            } else {
+                navbar.classList.remove('bg-white', 'shadow-lg', 'py-2');
+                navbar.classList.add('bg-transparent', 'py-4');
+                navLinks.forEach(link => {
+                    link.classList.add('text-white');
+                    link.classList.remove('text-gray-600');
+                });
+            }
+        }
+        
+        window.addEventListener('scroll', handleNavbarScroll);
+        handleNavbarScroll(); // 初始化
+        
+        // ==================== 移动端汉堡菜单 ====================
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('open');
+        });
+        
+        // 点击移动端菜单项后关闭菜单
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('open');
+            });
+        });
+        
+        // ==================== 滚动淡入动画 ====================
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+        
+        fadeElements.forEach(el => fadeObserver.observe(el));
+        
+        // ==================== 技能进度条动画 ====================
+        const skillBars = document.querySelectorAll('.skill-bar');
+        
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const bar = entry.target;
+                    const width = bar.getAttribute('data-width');
+                    setTimeout(() => {
+                        bar.style.width = width + '%';
+                    }, 200);
+                }
+            });
+        }, {
+            threshold: 0.3
+        });
+        
+        skillBars.forEach(bar => skillObserver.observe(bar));
+        
+        // ==================== 回到顶部按钮 ====================
+        const backToTop = document.getElementById('back-to-top');
+        
+        function handleBackToTopVisibility() {
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        }
+        
+        window.addEventListener('scroll', handleBackToTopVisibility);
+        
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // ==================== 平滑滚动优化 ====================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80; // 考虑导航栏高度
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // ==================== 表单提交处理 ====================
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('消息已发送！感谢您的联系，我会尽快回复您。');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
